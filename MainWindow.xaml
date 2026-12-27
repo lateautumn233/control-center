@@ -1,0 +1,24 @@
+<Window x:Class="WarsawControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Warsaw 控制中心">
+    <Window.SystemBackdrop><MicaBackdrop/></Window.SystemBackdrop>
+    <Grid x:Name="Root" RowDefinitions="Auto,*">
+        <Grid x:Name="Bar" Height="40" Padding="16,0,140,0">
+            <TextBlock x:Name="BarText" Text="Warsaw 控制中心" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Style="{StaticResource CaptionTextBlockStyle}"/>
+        </Grid>
+        <NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Top" IsSettingsVisible="False" IsBackButtonVisible="Collapsed"
+                        SelectionChanged="OnNavigate">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="充電" Tag="Charge"/>
+                <NavigationViewItem Content="顯示與效能" Tag="Display"/>
+                <NavigationViewItem Content="風扇" Tag="Fan"/>
+                <NavigationViewItem Content="裝置" Tag="Devices"/>
+                <NavigationViewItem Content="設定" Tag="Settings"/>
+            </NavigationView.MenuItems>
+            <ScrollViewer x:Name="Scroll" HorizontalScrollMode="Disabled">
+                <ContentPresenter x:Name="Host" MaxWidth="920" Padding="20,16,20,40"/>
+            </ScrollViewer>
+        </NavigationView>
+    </Grid>
+</Window>

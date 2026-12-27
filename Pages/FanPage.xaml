@@ -1,0 +1,33 @@
+<UserControl x:Class="WarsawControl.Pages.FanPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <InfoBar x:Name="Notice" IsOpen="False" IsClosable="False" Margin="0,0,0,16"/>
+        <TextBlock x:Name="State" Style="{StaticResource SubtitleTextBlockStyle}"/>
+        <TextBlock x:Name="Speed" FontSize="64" FontWeight="SemiBold" LineHeight="76" Typography.NumeralAlignment="Tabular"/>
+        <TextBlock x:Name="Detail" Style="{StaticResource Quiet}" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular"/>
+
+        <TextBlock Text="轉速控制" Style="{StaticResource Group}"/>
+        <StackPanel x:Name="Automatic" Orientation="Horizontal" Spacing="8"/>
+        <StackPanel x:Name="Steps" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0"/>
+        <StackPanel x:Name="SpeedRow" Margin="0,12,0,0"/>
+        <TextBlock x:Name="ModeNote" Style="{StaticResource Quiet}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+
+        <StackPanel x:Name="CurvePanel" Visibility="Collapsed">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,28,0,8">
+                <TextBlock Text="自動曲線" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="還原預設" MinHeight="40" Click="OnReset"/>
+            </Grid>
+            <Border Style="{StaticResource Panel}">
+                <Grid Height="200">
+                    <Canvas x:Name="Plot" SizeChanged="OnPlotSize" AutomationProperties.Name="風扇轉速與溫度的關係"/>
+                    <Canvas x:Name="Handles"/>
+                </Grid>
+            </Border>
+            <TextBlock Text="拖動圓點，或選一個點再用滑桿調整。" Style="{StaticResource Quiet}" Margin="0,12,0,8" TextWrapping="Wrap"/>
+            <StackPanel x:Name="Choices" Orientation="Horizontal" Spacing="8"/>
+            <StackPanel x:Name="PointRows" Margin="0,8,0,0" Spacing="4"/>
+            <TextBlock Text="低於第 1 點停轉。降溫時要再低「降速差」才減速（虛線），數值越大越不會反覆變速。" Style="{StaticResource Quiet}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

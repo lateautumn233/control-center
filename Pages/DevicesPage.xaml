@@ -1,0 +1,25 @@
+<UserControl x:Class="WarsawControl.Pages.DevicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="using:WarsawControl.Core">
+    <UserControl.Resources>
+        <DataTemplate x:Key="Row" x:DataType="core:DeviceRow">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Padding="0,10" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                <StackPanel>
+                    <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{x:Bind Detail}" Style="{StaticResource Quiet}" FontSize="12" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{x:Bind State}" VerticalAlignment="Center"/>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <StackPanel>
+        <Grid ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="ProblemTitle" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+            <Button x:Name="Again" Grid.Column="1" Content="重新整理" Click="OnRefresh"/>
+        </Grid>
+        <ItemsControl x:Name="Problems" ItemTemplate="{StaticResource Row}"/>
+        <TextBlock Text="主要裝置" Style="{StaticResource Group}"/>
+        <ItemsControl x:Name="Main" ItemTemplate="{StaticResource Row}"/>
+    </StackPanel>
+</UserControl>

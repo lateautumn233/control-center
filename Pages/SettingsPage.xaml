@@ -1,0 +1,14 @@
+<UserControl x:Class="WarsawControl.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="20">
+        <ToggleSwitch x:Name="TraySwitch" Header="關閉視窗時留在系統匣" OnContent="開" OffContent="關"/>
+        <ToggleSwitch x:Name="LoginSwitch" Header="登入時啟動" OnContent="開" OffContent="關"/>
+        <StackPanel Spacing="8">
+            <ToggleSwitch x:Name="LogSwitch" Header="將電池讀數記錄為 CSV" OnContent="開" OffContent="關"/>
+            <TextBlock Style="{StaticResource Quiet}" TextWrapping="Wrap" Text="視窗顯示時每秒一筆，隱藏時每 5 秒一筆，每天一個檔案。"/>
+            <Button Content="開啟記錄資料夾" Click="OnFolder"/>
+        </StackPanel>
+        <TextBlock x:Name="VersionText" Style="{StaticResource Quiet}"/>
+    </StackPanel>
+</UserControl>
