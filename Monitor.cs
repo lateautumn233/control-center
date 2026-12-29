@@ -6,7 +6,7 @@ namespace WarsawControl;
 /// <summary>Samples the battery on a worker thread and raises Updated on the UI thread.</summary>
 public sealed class Monitor(DispatcherQueue ui, Settings settings, bool demo)
 {
-    static readonly TimeSpan Shown = TimeSpan.FromSeconds(1), HiddenLogging = TimeSpan.FromSeconds(5), Hidden = TimeSpan.FromSeconds(30);
+    static readonly TimeSpan Shown = TimeSpan.FromSeconds(1), HiddenLogging = TimeSpan.FromSeconds(5), Hidden = TimeSpan.FromSeconds(5);
 
     readonly BatteryDevice device = new();
     readonly SemaphoreSlim wake = new(0, 1);
